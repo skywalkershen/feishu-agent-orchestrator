@@ -1,0 +1,1 @@
+{"name":"orchestra-web","private":true,"version":"0.1.0","dependencies":{"dompurify":"3.5.2","html2canvas":"1.4.1","marked":"16.4.2","mermaid":"11.17.2"},"devDependencies":{"playwright":"1.62.1"}}

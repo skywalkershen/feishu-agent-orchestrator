@@ -1,0 +1,45 @@
+const {chromium,webkit}=require('../skills/feishu-agent-orchestra/web/node_modules/playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const data=JSON.parse(require('fs').readFileSync(0,'utf8'))
+ for(const [engine,width,key] of [[chromium,390,'one'],[webkit,360,'two']]){
+  const b=await engine.launch(engine===chromium&&process.platform==='darwin'?{channel:'chrome'}:{})
+  try{
+   const p=await b.newPage({viewport:{width,height:800},isMobile:true,hasTouch:true})
+   p.setDefaultTimeout(18000)
+   const errors=[]
+   p.on('pageerror',e=>{errors.push(String(e).slice(0,150));console.log(String(e).slice(0,150))})
+   const click=t=>p.getByRole('button',{name:t,exact:true}).first().click()
+   if(data.cloud)p.on('request',r=>{if(r.method()==='POST'&&r.url()!==data.url+(process.env.ORCHESTRA_DIST?'/app/app_test':'')+'/api/orchestra')errors.push('bypassed cloud')})
+   await p.goto(data.cloud?data.url+'/':data.url+'/#ticket='+data[key])
+   await p.locator('.row').first().waitFor()
+   const count=await p.locator('.row').count();assert(count<35)
+   await p.locator('#body').evaluate(n=>n.scrollTop=25000)
+   await p.waitForFunction(()=>+document.querySelector('.row').dataset.i>100)
+   await p.locator('.row button').first().click()
+   await p.locator('.bubble strong').last().waitFor()
+   await p.locator('.graph svg').first().waitFor()
+   assert(await p.locator('details').count()>0)
+   await p.locator('#body').evaluate(n=>n.scrollTop=0)
+   await p.waitForFunction(()=>document.querySelector('.track').offsetHeight>5000)
+   await click('长图')
+   await p.locator('#sheet select').last().selectOption('4')
+   await click('生成长图')
+   await p.locator('#sheet img').waitFor()
+   assert.equal(await p.locator('#sheet img').count(),1)
+   await click('关闭');await click('‹ 返回')
+   await click('联动')
+   if(key==='one'){
+    await p.locator('textarea').fill('mac/c0 client\nlinux/c0 server\n=> hub/c0 merge')
+    await click('核对目标')
+    await p.getByText('收齐后执行',{exact:false}).first().waitFor()
+    await click('确认并启动')
+   }
+   await p.locator('#body .panel b').filter({hasText:'已完成'}).first().waitFor({timeout:45000})
+   assert.equal(await p.locator('#body details').count(),3)
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   assert.deepEqual(errors,[])
+   console.log(engine.name(),width,'1530 chats, mounted',count,'history + graph + long image + joined receipts PASS')
+  }finally{await b.close()}
+ }
+})().catch(e=>{console.error(e);process.exitCode=1})

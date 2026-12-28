@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feishu Agent Orchestra"
+  short_description: "搭建个人飞书工作台，跨设备调度会话并收齐结果"
+  default_prompt: "请用 $feishu-agent-orchestra 为我搭建本人专用的飞书 Bot、妙搭工作台和中转，加入获准读写的工作机并验证并行派发与收齐后汇总。"

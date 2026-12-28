@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Feishu Agent Orchestra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#182f2b;font:16px/1.6 system-ui,sans-serif}main{margin:auto;max-width:1140px;padding:32px 5%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:24px;border-bottom:1px solid #c7d1c8}header b{font-size:22px}header i{display:inline-block;background:#193f36;color:#d9fc7c;padding:3px 10px;margin-right:10px;border-radius:9px;font-style:normal}small,summary{color:#586d65;font-size:14px}h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1px;margin:26px 0 14px}article{display:grid;grid-template-columns:42% 1fr;gap:20px;margin-top:18px}section,button,input,select,textarea{font:inherit;color:inherit;border:1px solid #d8ded4;background:white;border-radius:12px;padding:11px 16px}section{padding:24px 28px}button{cursor:pointer;text-align:left}button:hover{border-color:#406357}#list button{display:block;width:100%;margin-bottom:9px;padding:14px 18px}#list .on{background:#173f36;color:white;border-color:#173f36}.on small{color:#c0d6c8}.row{font-size:17px;margin-top:4px;font-weight:600}em{font-size:13px;font-style:normal;background:#e2e8e5;color:#334a41;white-space:nowrap;border-radius:20px;padding:3px 10px}em.completed{background:#d5f58b;color:#254024}em.failed{color:#8d3714;background:#ffe5cf}em.inProgress{color:#144985;background:#daebff}input{min-width:0;flex:1}h2{margin:8px 0}p{margin:0 0 22px;overflow-wrap:anywhere}label{display:block;font-size:14px;font-weight:600;border-top:1px solid #e1e6dd;padding:16px 0 8px}textarea{width:100%;font-size:15px;resize:vertical;min-height:98px;background:#f7f8f4}#copy{background:#d9f385;border-color:#c6e36c;padding:8px 14px}footer{margin-top:18px;font-size:14px;color:#596f65} @media(max-width:760px){article{display:block}header{flex-wrap:wrap}main{padding:18px 4%}section{padding:18px}nav{gap:6px}select{max-width:43%}.row{flex-wrap:wrap}#list button{padding:10px 14px}}
+</style>
+<main>
+<header><b>Feishu Agent Orchestra</b><small id="mode"></small></header>
+<h1>工作机与会话</h1>
+<nav><input id="search" type="search" placeholder="搜索设备、Agent 或 Chat" aria-label="搜索"><select id="filter" aria-label="设备"><option value="">全部工作机</option></select></nav>
+<article><div id="list"></div><section id="detail"><small id="ref"></small><h2 id="title"></h2><p id="summary"></p>
+<label for="draft">交给另一个 Chat 的草稿</label><textarea id="draft"></textarea>
+<div class="row"><button id="copy">复制草稿</button><small id="result">仅供手动粘贴</small></div>
+</section></article>
+<footer>只读快照 · 重新生成可刷新数据。引用仅用于定位，不授予读取或执行权限。</footer>
+</main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id)
+$('mode').textContent='本机生成 · 未发送消息'
+for(const n of new Set(data.rows.map(r=>r[0]))) $('filter').add(new Option(n,n))
+function render(){
+ const list=$('list')
+ list.replaceChildren()
+ $('detail').hidden=true
+ for(const r of data.rows){
+  const [name,agent,id,s,title,desc]=r
+  if(($('filter').value && $('filter').value!==name)||!r.join(' ').toLowerCase().includes($('search').value.toLowerCase())) continue
+  const b=document.createElement('button'),line=document.createElement('div'),state=document.createElement('em'),note=document.createElement('small')
+  note.textContent=[name,agent,id].join('  /  ');line.className='row';line.textContent=title;state.className=s;state.textContent=data.states[s];line.append(state);b.append(note,line)
+  b.onclick=()=>{
+   for(const x of list.children)x.className=''
+   b.className='on';$('detail').hidden=false;$('ref').textContent=note.textContent;$('title').textContent=title;$('summary').textContent=desc
+   $('draft').value='参考 '+note.textContent+'（'+data.states[s]+'）。请先核对来源与授权，再给出下一步建议。';$('result').textContent='仅供手动粘贴'
+   for(const x of ['draft','copy'])$(x).disabled=s==='offline'
+  }
+  list.append(b)
+ }
+ if(list.firstChild)list.firstChild.click();else list.textContent='没有匹配的会话'
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').value);$('result').textContent='已复制，未发送'}catch{$('draft').select();$('result').textContent='请手动复制'}}
+$('search').oninput=render;$('filter').onchange=render;render()
+</script></html>
