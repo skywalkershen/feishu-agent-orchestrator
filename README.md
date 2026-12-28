@@ -8,10 +8,10 @@
 
 ## 给安装 Agent 的一条 Prompt
 
-复制下面一段给能操作本机终端和浏览器的 Agent。它会拉取[公开仓库](https://github.com/skywalkershen/feishu-agent-orchestrator)，无需手动下载或上传压缩包。需要复现特定版本时，请使用[发布页](https://github.com/skywalkershen/feishu-agent-orchestrator/releases)对应的固定提交。
+复制下面一段给能操作本机终端和浏览器的 Agent。它会拉取[公开仓库](https://github.com/skywalkershen/feishu-agent-orchestrator)，无需手动下载或上传压缩包。下方指令锁定[更名后的提交](https://github.com/skywalkershen/feishu-agent-orchestrator/commit/d7458b451e398327200d1104c6d183841c8b10ad)。需要复现初次预发布时，请使用[发布页](https://github.com/skywalkershen/feishu-agent-orchestrator/releases)对应的固定提交。
 
 ```text
-请从 https://github.com/skywalkershen/feishu-agent-orchestrator.git 克隆到独立目录，记录 git rev-parse HEAD 的结果。读取该版本 README.md 和 skills/feishu-agent-orchestrator/SKILL.md，直接为我搭建可写的个人飞书工作台。先检查飞书自建应用、妙搭全栈应用与数据库资格、工作机和 Agent 接口。新建时用独立 profile 创建我的 Bot，配置权限、长连接和仅本人可见。用仓库中的安装器在我自己的妙搭应用部署手机页面和中转，先发布关闭页，回读确认仅本人后再部署实际功能。不要复用其他人的工作台，不要求域名、VPN 或手机额外安装。已有自己的工作台时只加入节点。确认我同意的设备、项目、会话、读写范围和跨机引用，对话优先用内置命令。如需自然语言，按组织提供的授权参数或第三方 API Key 接入。独立 Runner 另行征得同意。扫码、数据库变更及发布审批由我确认，完成后续办。密钥只在本地安全输入。用隔离 Chat 实测手机登录、阅读、追加、通知、附件、只读引用、并行和收齐后汇总、断线与撤销。没有足够真机时先跑隔离测试，列出未测项。交付入口、回执和停用办法。
+请从 https://github.com/skywalkershen/feishu-agent-orchestrator.git 克隆到独立目录，执行 git checkout --detach d7458b451e398327200d1104c6d183841c8b10ad，确认 git rev-parse HEAD 与该值完全一致，否则停止。读取该版本 README.md 和 skills/feishu-agent-orchestrator/SKILL.md，直接为我搭建可写的个人飞书工作台。先检查飞书自建应用、妙搭全栈应用与数据库资格、工作机和 Agent 接口。新建时用独立 profile 创建我的 Bot，配置权限、长连接和仅本人可见。用仓库中的安装器在我自己的妙搭应用部署手机页面和中转，先发布关闭页，回读确认仅本人后再部署实际功能。不要复用其他人的工作台，不要求域名、VPN 或手机额外安装。已有自己的工作台时只加入节点。确认我同意的设备、项目、会话、读写范围和跨机引用，对话优先用内置命令。如需自然语言，按组织提供的授权参数或第三方 API Key 接入。独立 Runner 另行征得同意。扫码、数据库变更及发布审批由我确认，完成后续办。密钥只在本地安全输入。用隔离 Chat 实测手机登录、阅读、追加、通知、附件、只读引用、并行和收齐后汇总、断线与撤销。没有足够真机时先跑隔离测试，列出未测项。交付入口、回执和停用办法。
 ```
 
 ## 使用
