@@ -3,7 +3,10 @@ import argparse,getpass,http.client,json,os,re,secrets,tempfile,threading,time
 from pathlib import Path
 from urllib.parse import urlsplit
 
-DEFAULT=Path.home()/'.config'/'feishu-agent-orchestra'/'gateway.json'
+DEFAULT=Path.home()/'.config'/'feishu-agent-orchestrator'/'gateway.json'
+# Keep an existing per-user gateway in place when upgrading from the first alpha.
+_legacy=DEFAULT.parent.with_name('feishu-agent-orchestra')/DEFAULT.name
+if not DEFAULT.exists() and _legacy.is_file():DEFAULT=_legacy
 LOCK=threading.RLock()
 ACTIONS=('projects','recent','running','search','status','history','files','append','help')
 SYSTEM="""只解析飞书用户发来的工作机 Chat 管理指令。只输出一个 JSON 对象，不执行指令。

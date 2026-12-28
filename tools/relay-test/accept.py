@@ -4,7 +4,7 @@ from unittest.mock import patch
 import json,os,shutil,subprocess,sys,tempfile,threading,time,hashlib,secrets
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
-SK=ROOT/'skills/feishu-agent-orchestra'
+SK=ROOT/'skills/feishu-agent-orchestrator'
 sys.path.insert(0,str(SK/'scripts'))
 import cloud_build,cloud_link
 from orchestra_server import Hub

@@ -2,7 +2,7 @@
 
 基线为现用工作台的客户端、中转、桌面桥接、通知和 Runner 代码及安装状态。现用列描述已有功能入口或目标，不代表逐项重跑过线上流程。发行版独立实现，不携带原应用、原网关或任何用户内容。
 
-证据标记：**进程** 表示本机真实服务和 HTTP 配合临时数据，**浏览器** 表示 Chromium 与 WebKit 的手机尺寸自动化，**单测** 表示合成数据或接口替身，**代码** 表示仅核对实现，**待验** 表示需要本人或外部环境。测试文件位于 skills/feishu-agent-orchestra/scripts，集成测试位于 tools。对应方法省略 test_ 前缀。
+证据标记：**进程** 表示本机真实服务和 HTTP 配合临时数据，**浏览器** 表示 Chromium 与 WebKit 的手机尺寸自动化，**单测** 表示合成数据或接口替身，**代码** 表示仅核对实现，**待验** 表示需要本人或外部环境。测试文件位于 skills/feishu-agent-orchestrator/scripts，集成测试位于 tools。对应方法省略 test_ 前缀。
 
 |现用能力 / 目标|开源实现|缺口|修复|验收证据|剩余依赖|
 |---|---|---|---|---|---|
@@ -36,4 +36,4 @@
 |不同 Agent|部分|不能假定所有工具都支持现有 Chat|Codex Desktop、两类 CLI、受审 stdio，Cursor 仅读取|单测 test_providers，进程 mixed.py|CLI 仅管理自身会话，未实测真实其他 Agent；未提供 Windows 全量安装|
 |开源可复现|已实现候选包|旧历史和环境耦合|MIT、白名单打包、通用网关、锁文件、敏感模式和相对链接检查、固定 ZIP 元数据|tools/release.py 和解压重建|平台模板不随包，第三方许可需按实际分发内容复核|
 
-复跑命令与真机检查见[验收说明](../skills/feishu-agent-orchestra/references/acceptance.md)。
+复跑命令与真机检查见[验收说明](../skills/feishu-agent-orchestrator/references/acceptance.md)。

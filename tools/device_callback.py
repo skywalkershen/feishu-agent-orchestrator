@@ -3,7 +3,7 @@ import base64,hashlib,http.client,sys,threading
 from pathlib import Path
 from urllib.parse import parse_qs,urlsplit,urlencode
 from unittest.mock import patch
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'skills/feishu-agent-orchestra/scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'skills/feishu-agent-orchestrator/scripts'))
 import gateway_device as dev
 
 def check():

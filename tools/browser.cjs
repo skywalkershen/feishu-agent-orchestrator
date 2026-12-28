@@ -1,4 +1,4 @@
-const {chromium,webkit}=require('../skills/feishu-agent-orchestra/web/node_modules/playwright')
+const {chromium,webkit}=require('../skills/feishu-agent-orchestrator/web/node_modules/playwright')
 const assert=require('node:assert/strict')
 ;(async()=>{
  const data=JSON.parse(require('fs').readFileSync(0,'utf8'))

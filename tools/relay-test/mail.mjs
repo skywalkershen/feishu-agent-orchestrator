@@ -7,7 +7,7 @@ import {gzipSync} from 'node:zlib'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import http from 'node:http'
-const base=new URL('../../skills/feishu-agent-orchestra/',import.meta.url)
+const base=new URL('../../skills/feishu-agent-orchestrator/',import.meta.url)
 const read=name=>fs.readFileSync(new URL(name,base),'utf8')
 const ts=stripTypeScriptTypes(read('cloud/relay.ts')).replace("'drizzle-orm'",JSON.stringify(import.meta.resolve('drizzle-orm')))
 const {Mailbox,Denied}=await import('data:text/javascript;base64,'+Buffer.from(ts).toString('base64'))

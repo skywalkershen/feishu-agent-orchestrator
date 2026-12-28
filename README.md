@@ -1,4 +1,4 @@
-# Feishu Agent Orchestra
+# Feishu Agent Orchestrator
 
 **又名“本核动力驴给自己搓了个磨”**
 
@@ -8,9 +8,11 @@
 
 ## 给安装 Agent 的一条 Prompt
 
-把这段话连同解压后的仓库发给有本机终端和浏览器操作能力的 Agent。还没下载时附上你有权访问的仓库地址。
+复制下面一段给能操作本机终端和浏览器的 Agent。它会拉取[公开仓库](https://github.com/skywalkershen/feishu-agent-orchestrator)，无需手动下载或上传压缩包。需要复现特定版本时，请使用[发布页](https://github.com/skywalkershen/feishu-agent-orchestrator/releases)对应的固定提交。
 
-> 请读取并执行本仓库 skills/feishu-agent-orchestra/SKILL.md，直接为我搭建可写的个人飞书工作台。先检查飞书自建应用、妙搭全栈应用与数据库资格、工作机和 Agent 接口。新建时用独立 profile 创建我的 Bot，配置权限、长连接和仅本人可见。用随包安装器在我自己的妙搭应用部署手机页面和中转，先发布关闭页，回读确认仅本人后再部署实际功能。不要复用其他人的工作台，不要求域名、VPN 或手机额外安装。已有自己的工作台时只加入节点。确认我同意的设备、项目、会话、读写范围和跨机引用，对话优先用内置命令。如需自然语言，按组织提供的授权参数或第三方 API Key 接入。独立 Runner 另行征得同意。扫码、数据库变更及发布审批由我确认，完成后续办。密钥只在本地安全输入。用隔离 Chat 实测手机登录、阅读、追加、通知、附件、只读引用、并行和收齐后汇总、断线与撤销。没有足够真机时先跑隔离测试，列出未测项。交付入口、回执和停用办法。
+```text
+请从 https://github.com/skywalkershen/feishu-agent-orchestrator.git 克隆到独立目录，记录 git rev-parse HEAD 的结果。读取该版本 README.md 和 skills/feishu-agent-orchestrator/SKILL.md，直接为我搭建可写的个人飞书工作台。先检查飞书自建应用、妙搭全栈应用与数据库资格、工作机和 Agent 接口。新建时用独立 profile 创建我的 Bot，配置权限、长连接和仅本人可见。用仓库中的安装器在我自己的妙搭应用部署手机页面和中转，先发布关闭页，回读确认仅本人后再部署实际功能。不要复用其他人的工作台，不要求域名、VPN 或手机额外安装。已有自己的工作台时只加入节点。确认我同意的设备、项目、会话、读写范围和跨机引用，对话优先用内置命令。如需自然语言，按组织提供的授权参数或第三方 API Key 接入。独立 Runner 另行征得同意。扫码、数据库变更及发布审批由我确认，完成后续办。密钥只在本地安全输入。用隔离 Chat 实测手机登录、阅读、追加、通知、附件、只读引用、并行和收齐后汇总、断线与撤销。没有足够真机时先跑隔离测试，列出未测项。交付入口、回执和停用办法。
+```
 
 ## 使用
 
@@ -53,19 +55,19 @@ linux/backend 根据参考结论核对接口兼容性
 | Bot 问答与通知 | 模拟本人事件、卡片更新和非本人拒绝，验证受限群聊与写入确认。已实现订阅完成、失败及需输入提醒 | 手机系统通知、群内真实 @、菜单回传、卡片更新送达 |
 | 网关与独立 Runner | 通用密钥、设备授权接口、模型校验、同机显式绑定、失效拒绝及模拟执行进程测试 | 各网关真实登录、额度、模型协议、工具能力和操作系统沙箱 |
 
-详见[逐项对照表](docs/parity.md)和[复现命令及真机验收清单](skills/feishu-agent-orchestra/references/acceptance.md)。用户在旧环境中使用过的功能，仍需在这里重新验收。
+详见[逐项对照表](docs/parity.md)和[复现命令及真机验收清单](skills/feishu-agent-orchestrator/references/acceptance.md)。用户在旧环境中使用过的功能，仍需在这里重新验收。
 
 ## 实现同一目标有哪些选择
 
 | 需要的功能 | 推荐路径 | 另一条路径或限制 |
 |---|---|---|
-| 手机工作台 | 本人飞书 Bot、妙搭全栈网页和数据库，协调机主动连接 | 已有自己的 HTTPS 服务可显式选 `--origin` 并自行负责 TLS 与可达性。仅本地试验用 `--local`。[Lite](skills/feishu-agent-orchestra/references/lite.md) 只读 |
-| 查进度、追加、并行汇总 | 内置命令和结构化联动，无需给 Bot 配模型 | 自然语言问答需要 [Bot 网关](skills/feishu-agent-orchestra/references/chat-gateway.md)。目标 Agent 仍使用自己的账号及额度 |
+| 手机工作台 | 本人飞书 Bot、妙搭全栈网页和数据库，协调机主动连接 | 已有自己的 HTTPS 服务可显式选 `--origin` 并自行负责 TLS 与可达性。仅本地试验用 `--local`。[Lite](skills/feishu-agent-orchestrator/references/lite.md) 只读 |
+| 查进度、追加、并行汇总 | 内置命令和结构化联动，无需给 Bot 配模型 | 自然语言问答需要 [Bot 网关](skills/feishu-agent-orchestrator/references/chat-gateway.md)。目标 Agent 仍使用自己的账号及额度 |
 | 公司有统一模型门户 | 若支持本项目的回环 PKCE、身份、模型目录和临时取钥约定，按公司批准的参数运行 `gateway_device.py login`，由本人登录 | 其他 OAuth、SSO 或代理协议需要适配。开源包不带任何公司的地址或专属账号 |
 | 第三方模型服务 | 用 `bot_gateway.py configure` 指定 HTTPS 基址、Chat Completions 模型和本人 API Key | 不支持 `/models` 时用 `--models` 列出模型。密钥在本机隐藏输入，续期和轮换由本人管理 |
 | 自然语言生成联动计划 | 另行同意 `--model-routing` 后，最多将 200 个候选的设备代号、会话 ID、Agent、项目和标题发给模型 | 不同意时使用手写计划。计划都需本人核对。引用和汇总会将所选答复发给目标 Agent |
-| 独立执行任务 | 单独启用 [Runner](skills/feishu-agent-orchestra/references/runner.md)，使用支持 Responses 的网关、CLI 和授权项目 | 可单独填 Key，也可显式关联同机已登录的兼容门户。Bot 登录不会自行启用 Runner |
-| 接其他 Agent | Codex 用现有桌面会话。WorkBuddy、Antigravity 使用各自 CLI 管理的会话 | 可按 [stdio 协议](skills/feishu-agent-orchestra/references/contract.md) 自写适配器。Cursor 只读。没有现成的任意 Agent 桌面接管能力 |
+| 独立执行任务 | 单独启用 [Runner](skills/feishu-agent-orchestrator/references/runner.md)，使用支持 Responses 的网关、CLI 和授权项目 | 可单独填 Key，也可显式关联同机已登录的兼容门户。Bot 登录不会自行启用 Runner |
+| 接其他 Agent | Codex 用现有桌面会话。WorkBuddy、Antigravity 使用各自 CLI 管理的会话 | 可按 [stdio 协议](skills/feishu-agent-orchestrator/references/contract.md) 自写适配器。Cursor 只读。没有现成的任意 Agent 桌面接管能力 |
 
 ## 依赖清单
 
@@ -73,7 +75,7 @@ linux/backend 根据参考结论核对接口兼容性
 - **协调机**　常在线的 macOS 或 Linux、Python 3.9+（含 SQLite）、Node 22+、npm、Git、飞书 CLI（参考版本 1.0.100，含 apps、auth、event、im）、可交互登录的浏览器。常驻使用 launchd 或 systemd 用户服务。需要出站访问飞书、妙搭及所选模型服务，构建时还需要依赖仓库。无需手机 VPN。
 - **网页与中转**　随包锁定 marked、DOMPurify、Mermaid、html2canvas。发布时从自己的妙搭模板取得 React、NestJS、平台 SDK、Drizzle 和 PostgreSQL 环境。不能用随包的测试数据库直接替代线上角色。模板结构或 CLI 返回字段不匹配时安装器会中止。
 - **工作节点**　Python、与适配器相匹配的已登录客户端或 CLI、获准项目。Codex 桌面需要兼容的本地状态和历史库、队列及 app-server 接口。运行中控制另需 `websockets>=14,<17` 和可用的本机控制 socket。同轮审批需亲自审查和信任 Hook。附加节点无需复制协调机凭据或安装飞书客户端。
-- **本地验收**　建议 Node 24，依照[验收指南](skills/feishu-agent-orchestra/references/acceptance.md)安装两份锁文件依赖，准备 Chrome 或 Chromium、Playwright WebKit 和本机回环端口。PGlite 用于本地测试。无需真实账号或模型即可跑隔离验收。
+- **本地验收**　建议 Node 24，依照[验收指南](skills/feishu-agent-orchestrator/references/acceptance.md)安装两份锁文件依赖，准备 Chrome 或 Chromium、Playwright WebKit 和本机回环端口。PGlite 用于本地测试。无需真实账号或模型即可跑隔离验收。
 - **许可**　[MIT](LICENSE) 覆盖随包项目源码，依赖和平台模板保留各自条款。
 
 ## 已知缺陷和数据边界
@@ -85,4 +87,4 @@ linux/backend 根据参考结论核对接口兼容性
 - 手机和节点的内容经过个人妙搭应用。中转请求逻辑有效期 25 秒，物理清理由后续轮询触发。消息、工作机记录、平台备份和日志各有保留策略。API Key 或设备会话存于权限受限的本地文件，未集成系统钥匙串。请使用受信账号和加密磁盘。
 - 尚无通用的企业余额查询、提额、异机凭据接力或任意生成式界面。接入前核对数据出境、商业使用、组织保密要求及费用。
 
-[妙搭部署](skills/feishu-agent-orchestra/references/cloud.md) · [安装与续办](skills/feishu-agent-orchestra/references/install.md) · [能力对照和限制](docs/parity.md) · [验收与复现](skills/feishu-agent-orchestra/references/acceptance.md) · [适配器协议](skills/feishu-agent-orchestra/references/contract.md) · [Bot 网关](skills/feishu-agent-orchestra/references/chat-gateway.md) · [独立 Runner](skills/feishu-agent-orchestra/references/runner.md)
+[妙搭部署](skills/feishu-agent-orchestrator/references/cloud.md) · [安装与续办](skills/feishu-agent-orchestrator/references/install.md) · [能力对照和限制](docs/parity.md) · [验收与复现](skills/feishu-agent-orchestrator/references/acceptance.md) · [适配器协议](skills/feishu-agent-orchestrator/references/contract.md) · [Bot 网关](skills/feishu-agent-orchestrator/references/chat-gateway.md) · [独立 Runner](skills/feishu-agent-orchestrator/references/runner.md)

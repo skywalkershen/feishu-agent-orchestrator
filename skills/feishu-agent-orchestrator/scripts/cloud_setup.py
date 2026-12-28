@@ -208,7 +208,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('step',choices='status create init lock push resume-push release scope db-split db-init db-promote render activate node-key'.split())
     p.add_argument('--alias')
-    p.add_argument('--name',default='Feishu Agent Orchestra')
+    p.add_argument('--name',default='Feishu Agent Orchestrator')
     p.add_argument('--reason')
     for key in ('enable-database','approve-database-change','existing-dev'):p.add_argument('--'+key,action='store_true')
     folder=private(BASE/'host')

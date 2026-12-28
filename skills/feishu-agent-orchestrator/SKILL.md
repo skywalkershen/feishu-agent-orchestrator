@@ -1,9 +1,9 @@
 ---
-name: feishu-agent-orchestra
+name: feishu-agent-orchestrator
 description: Install or extend an owner-only Feishu workbench with its own bot, mobile UI, relay and authorized workstations. Use for 飞书手机工作台、跨机跨 Agent 现有 Chat 联动、追加与审批、产物预览、并行后汇总、Runner 或设备撤销.
 ---
 
-# Feishu Agent Orchestra
+# Feishu Agent Orchestrator
 
 把安装请求执行到可操作的工作台和验收记录。优先按[安装与续办](references/install.md)执行随包实现。若使用其他实现，必须满足[接口约束](references/contract.md)和[验收](references/acceptance.md)。不要让使用者自己写后端或转发草稿。
 

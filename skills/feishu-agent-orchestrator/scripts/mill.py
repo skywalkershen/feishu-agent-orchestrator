@@ -121,7 +121,7 @@ def bot(config):
                 if not status(e,owner,seen,time.time()):
                     continue
                 rows=gather(config)
-                body='Feishu Agent Orchestra · 最近会话状态\n'+'\n'.join(' / '.join((n,a,r,STATES[s])) for n,a,r,s,*_ in rows)
+                body='Feishu Agent Orchestrator · 最近会话状态\n'+'\n'.join(' / '.join((n,a,r,STATES[s])) for n,a,r,s,*_ in rows)
                 try:
                     subprocess.run(cmd+['im','+messages-reply','--as','bot','--message-id',e['message_id'],
                                    '--idempotency-key',hashlib.sha256(e['message_id'].encode()).hexdigest()[:40],

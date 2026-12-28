@@ -1,9 +1,9 @@
 # 验收与复现
 
-在解压后的仓库根目录执行。Python 测试使用临时数据。妙搭模拟中转测试请使用 Node 24。浏览器测试需要本地允许监听回环、Chrome（macOS）或 Chromium（Linux）和 Playwright WebKit。按需先用锁定版本的 Playwright 安装对应浏览器。
+在检出的仓库根目录执行。Python 测试使用临时数据。妙搭模拟中转测试请使用 Node 24。浏览器测试需要本地允许监听回环、Chrome（macOS）或 Chromium（Linux）和 Playwright WebKit。按需先用锁定版本的 Playwright 安装对应浏览器。
 
 ```sh
-S=skills/feishu-agent-orchestra
+S=skills/feishu-agent-orchestrator
 (cd "$S/scripts" && python3 -B -m unittest discover)
 npm ci --prefix "$S/web" --ignore-scripts --no-audit --no-fund
 npm ci --prefix tools/relay-test --ignore-scripts --no-audit --no-fund

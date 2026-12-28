@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib, json, os, re, tempfile, zipfile
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
-NAME='feishu-agent-orchestra'
+NAME='feishu-agent-orchestrator'
 SK='skills/'+NAME+'/'
 FILES=['LICENSE','README.md','.gitignore','docs/parity.md']+['tools/'+n for n in
     'accept.py device_callback.py browser.cjs fixture_agent.py fixture_cli.py mixed.py tenant.py release.py'.split()]

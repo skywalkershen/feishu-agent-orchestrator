@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,os,socket,subprocess,sys,tempfile,time,shutil
 ROOT=Path(__file__).resolve().parents[1]
-S=ROOT/'skills/feishu-agent-orchestra/scripts'
+S=ROOT/'skills/feishu-agent-orchestrator/scripts'
 sys.path.insert(0,str(S))
 from orchestra_node import post
 from orchestra_store import Store,uid
